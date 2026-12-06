@@ -8,21 +8,25 @@ body {font-family:Arial, Helvetica, sans-serif;}
 </style>
 <span class="Size24 Underline">Change Log</span><br>
 <br>
-<b>Version 2.10.10.3</b>
+<b>Version 2.10.10.4</b> (2026-09-17)
+<ul>
+	<li>Fix submitting drive images
+</ul>
+<b>Version 2.10.10.3</b> (2026-06-27)
 <ul>
 	<li>Update strangejourney.net URL to remove the www prefix
 </ul>
-<b>Version 2.10.10.2</b>
+<b>Version 2.10.10.2</b> (2026-06-20)
 <ul>
 	<li>Skip drives that report it's port number is zero
 </ul>
-<b>Version 2.10.10.1</b>
+<b>Version 2.10.10.1</b> (2026-02-08)
 <ul>
 	<li>Catch rare spinup error
 	<li>Check for missing "IsSSD" flag during benchmarking
 	<li>Abort benchmarks on drives that work enough to be detected but fails to read
 </ul>
-<b>Version 2.10.10</b>
+<b>Version 2.10.10</b> (2026-01-26)
 <ul>
 	<li>Catch rare error fetching platter info
 	<li>Allow benchmarking of SSD pools
@@ -30,7 +34,7 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Allow editing of USB devices
 	<li>Correct scaling of left side axis of SSD benchmarks
 </ul>
-<b>Version 2.10.9</b>
+<b>Version 2.10.9</b> (2024-05-19)
 <ul>
 	<li>Update Lucee to the version 6 branch
 	<li>Update Vendor identification
@@ -42,7 +46,7 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Display PCIe version on the controller speed section if data is provided by the controller
 	<li>Fix bad logic for KIOXIA drives while scanning hardware
 </ul>
-<b>Version 2.10.8</b>
+<b>Version 2.10.8</b> (2024-04-04)
 <ul>
 	<li>Allow non-solid state drives in a pool or single drive UNRAID arrays with single parity to be benchmarked
 	<li>Add title (on hover) to drive labels in case they're too long to display
@@ -53,15 +57,15 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Add an error trap around fetching a drives partition information to catch timeouts
 	<li>Prevent the warning on benchmarking a container with only 4 CPU's visible to Docker from stopping the benchmark process
 </ul>
-<b>Version 2.10.7.2</b>
+<b>Version 2.10.7.2</b> (2023-11-02)
 <ul>
 	<li>Update parsing of storage controller speed/width information
 </ul>
-<b>Version 2.10.7.1</b>
+<b>Version 2.10.7.1</b> (between 2023-09-20 and 2023-11-02)
 <ul>
 	<li>Add speed tooltip to SSD benchmark bar graph
 </ul>
-<b>Version 2.10.7</b>
+<b>Version 2.10.7</b> (2023-09-20)
 <ul>
 	<li>Refactored Solid State benchmark to better saturate the drive connection
 	<li>Add a default 10 second pause before starting the read portion of a SSD benchmark to allow hidden write cache to flush
@@ -71,28 +75,28 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Various typos
 	<li>Allow drives with partitions with the same UUID to benchmark if they're not all mounted
 </ul>
-<b>Version 2.10.6</b>
+<b>Version 2.10.6</b> (2023-06-20)
 <ul>
 	<li>Added error trapping around SSD benchmarking trim action in the event the SSD doesn't support the trim operation
 	<li>Benchmark created 3 test files for SSD benchmarking instead of the intended 4. Corrected.
 </ul>
-<b>Version 2.10.5</b>
+<b>Version 2.10.5</b> (2023-04-24)
 <ul>
 	<li>Updated to support Docker 20.10.x for SSD benchmarking. The files that indicate the CPU configuration inside the Docker containers changed.
 	<li>Clarified the missing mountpoint to indicate it's missing in Docker such as "Docker volume mount not detected"
 	<li>Added caching detection logic that will display a warning on the hardware scan if the HTML is being intercepted by a proxy or 3rd party app such as Acronis Cyber Protect Home Office.
 </ul>
-<b>Version 2.10.4</b>
+<b>Version 2.10.4</b> (2023-03-10)
 <ul>
 	<li>Refetch drive image if missing/accidentally deleted by user
 	<li>Remove sync command from permission opening script on docker mounted volume for local saved data
 </ul>
-<b>Version 2.10.3</b>
+<b>Version 2.10.3</b> (2023-02-06)
 <ul>
 	<li>Correct incorrect flagging of drives with no RPM detected as Solid State Device introduced in 2.10.1
 	<li>Overhauled SSD benchmarking logic
 </ul>
-<b>Version 2.10.2.2</b>
+<b>Version 2.10.2.2</b> (between 2022-12-28 and 2023-02-04)
 <ul>
 	<li>Do not perform a "nvme show-regs" on NVME drives - buggy PCIe controller interface cards could cause a system hang on repeated use.<br>
 		Symtom: Variable "pmrmsc" returning a string of all f's such as "ffffffffffffffff". Repeated use of the command will result in all
@@ -102,12 +106,12 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Add additional error trapping & logging
 	<li>Fixed an issue that would prevent the SpeedGap detection override on the last scan location on a drive that doesn't fall on a MB boundry in capacity.
 </ul>
-<b>Version 2.10.2</b>
+<b>Version 2.10.2</b> (2022-12-27)
 <ul>
 	<li>Correct issue in detecting partitions on NVME devices
 	<li>Add additional error trapping & logging
 </ul>
-<b>Version 2.10.1</b>
+<b>Version 2.10.1</b> (2022-12-14)
 <ul>
 	<li>Add more robust debugging of hardware scanning
 	<li>Enhance Support file creation to give progress updates. Add addition debug type to include all device informational files
@@ -116,7 +120,7 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Single-thread hardware scan to prevent multiple simutanious scans
 	<li>Correct SSD detection issue during benchmarking
 </ul>
-<b>Version 2.10</b>
+<b>Version 2.10</b> (by 2022-12-07)
 <ul>
 	<li>Add support for true benchmarking of Solid State Devices
 	<li>Allow editing of drives with an unknown Vendor
@@ -124,53 +128,53 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Update drive change detection to rescan on partition changes
 	<li>Add loop detection to hardware scanning
 </ul>
-<b>Version 2.9.7</b>
+<b>Version 2.9.7</b> (2022-10-30)
 <ul>
 	<li>Correct issue of Drive images not preserving over installing a new version of this application
 	<li>Verify that the DiskSpeed application can write to the externally mapped volume
 	<li>Prevent against some potential race conditions on formatting drive images on full system scan
 	<li>On fresh startup, fetch device's block size from "/sys/class/block/<i>DeviceID</i>/queue/logical_block_size" for use in forcing a drive's spin-up
 </ul>
-<b>Version 2.9.6</b>
+<b>Version 2.9.6</b> (2022-09-25)
 <ul>
 	<li>Updates to support newer version of base OS & Lucee
 </ul>
-<b>Version 2.9.5</b>
+<b>Version 2.9.5</b> (2022-09-20)
 <ul>
 	<li>Sanitize the output from "parted" in the event of a bad partition read such as a loose cable
 </ul>
-<b>Version 2.9.4</b>
+<b>Version 2.9.4</b> (between 2021-05-03 and 2022-09-20)
 <ul>
 	<li>Add support for OS's that can't fetch full NVME information (Debian 11 RC2)
 </ul>
-<b>Version 2.9.3</b>
+<b>Version 2.9.3</b> (2021-05-03)
 <ul>
 	<li>Check for USB devices with no "idProduct" & "iManufacturer" attribute defined for the USB Tree display
 </ul>
-<b>Version 2.9.2</b>
+<b>Version 2.9.2</b> (2021-04-19)
 <ul>
 	<li>Ignore virtual USB hubs
 </ul>
-<b>Version 2.9.1</b>
+<b>Version 2.9.1</b> (2021-03-11)
 <ul>
 	<li>Edit drive capacity text overlay - fix z-index issue on vertical position slider if the text is rotated
 	<li>Added one-time drive capacity text overlays correction to auto-center X and Y axis if flagged to correct old CSS layout on scanning for drives
 </ul>
-<b>Version 2.9</b>
+<b>Version 2.9</b> (between 2021-02-11 and 2021-03-11)
 <ul>
 	<li>Reworked the logic for fetching drive images from the HDDB, allows restoring your submitted drive images
 </ul>
-<b>Version 2.8.1</b>
+<b>Version 2.8.1</b> (2021-02-11)
 <ul>
 	<li>Add support for storage pools in UNRAID 6.9 that are not part of the cache pool
 </ul>
-<b>Version 2.8</b>
+<b>Version 2.8</b> (2020-08-01)
 <ul>
 	<li>Don't include floppy devices
 	<li>Multiply the SMART LBA Read/Written values by the Logical Sector Size instead of the Sector Size
 	<li>Add more validation logic to clean up Vendor/Model combinations
 </ul>
-<b>Version 2.7</b>
+<b>Version 2.7</b> (2020-03-12)
 <ul>
 	<li>Open up the permission on the created debug file
 	<li>Added SMART drive information on Drive data view (brief by default, per-drive toggle for displaying all data)
@@ -179,11 +183,11 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Reworked the logic on the main page for displaying the most recent benchmarks for each drive to actually display the most recent benchmarks
 	<li>Some history files weren't being saved with open permissions, updated to open them up
 </ul>
-<b>Version 2.6</b>
+<b>Version 2.6</b> (2020-03-04)
 <ul>
 	<li>Dropped cache popping logic as it could cause some drives to give very erratic results
 </ul>
-<b>Version 2.5</b>
+<b>Version 2.5</b> (2020-03-03)
 <ul>
 	<li>Modified new drive detection logic to submit to the top frame for rescanning drive hardware
 	<li>Added Vendor cleanup to match case of known vendors. "SEAGATE" becomes "Seagate" for example.
@@ -193,21 +197,21 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Display drive ID on benchmark random/sequential seek & latency tests
 	<li>Added informational message that is displayed if a Speed Gap was detected
 </ul>
-<b>Version 2.4 - Incorperating @doron patches</b>
+<b>Version 2.4 - Incorperating @doron patches</b> (2019-10-30)
 <ul>
 	<li>Display the correct throughput value when both the controller LnkSta & LnkCap are the same (current & max link speed)
 	<li>Reference table for PCIe controller link speed max throughput updated to add x32
 	<li>Omit "platform" devices such as floppy drives from the scan
 	<li>Ignore "Logical/Physical Sector size" returned from hdparm as it does not properly handle SAS drives. Will implement a better fix later when I get a SAS drive
 </ul>
-<b>Version 2.2</b>
+<b>Version 2.2</b> (between 2019-08-06 and 2019-10-09)
 <ul>
 	<li>Comment out legacy code that returned the fastest speed ever returned for a drive. This was utilized in early betas to find an optimal block size for each
 		drive but ultimately dropped because the OS doesn't use this value.
 	<li>Added logic to detect test anomalies on controller benchmarks where the single drive speed was far slower than the all-drive test
 	<li>Removed the average benchmark speed from the drive benchmarks
 </ul>
-<b>Version 2.1</b>
+<b>Version 2.1</b> (2019-08-06)
 <ul>
 	<li>Controller Information: Display the Partiy/Disk/Cache label in the port listing if the drive is assigned
 	<li>Controller Benchmark: Display unRAID's Parity/Disk/Cache labels in graph
@@ -217,7 +221,7 @@ body {font-family:Arial, Helvetica, sans-serif;}
 	<li>Dynamically configure Controller Benchmark graph's height based on number of drives attached
 	<li>When editing the drive vendor, display the drive info page instead of the home page
 </ul>
-<b>Version 2.0</b>
+<b>Version 2.0</b> (2019-07-30)
 <ul>
 	<li>Added progress bars to the drive benchmarking
 	<li>Rewrote the Controller Benchmark to better test multi-drive performance
