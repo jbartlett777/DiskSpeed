@@ -714,7 +714,7 @@ function GetSaveDir(Key,PortNo) {
 	<CFSET VAR Result="">
 
 	<CFFILE action="WRITE" file="#FN#" output="#O#" mode="766" addnewline="NO">
-	<CFEXECUTE name="#FN#" timeout="#Arguments.Timeout#" variable="Result" />
+	<CFEXECUTE name="/bin/bash" arguments="#FN#" timeout="#Arguments.Timeout#" variable="Result" />
 	<CFRETURN Result>
 </CFFUNCTION>
 
@@ -740,7 +740,7 @@ function GetSaveDir(Key,PortNo) {
 	<CFSET Script=Script & "rm #FN#" & Chr(10)>
 
 	<CFFILE action="WRITE" file="#FN#" output="#Script#" mode="766" addnewline="NO">
-	<CFEXECUTE name="#FN#" timeout="999" />
+	<CFEXECUTE name="/bin/bash" arguments="#FN#" timeout="999" />
 
 	<CFRETURN "">
 </CFFUNCTION>

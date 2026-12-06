@@ -271,7 +271,7 @@ if (PortNoList1 EQ "" AND PortNoList2 NEQ "") PortNoList=PortNoList2;
 				<CFSET TrimSupported=1>
 				<CFFILE action="write" file="#OutDir#/trim.sh" mode="766" output="fstrim #MountPoint#" addnewline="NO">
 				<CFTRY>
-					<CFEXECUTE name="#OutDir#/trim.sh" timeout="3060" />
+					<CFEXECUTE name="/bin/bash" arguments="#OutDir#/trim.sh" timeout="3060" />
 				<CFCATCH Type="Any">
 					<CFOUTPUT>Trim not supported<br></CFOUTPUT>
 					<CFSET TrimSupported=0>
@@ -343,7 +343,7 @@ if (PortNoList1 EQ "" AND PortNoList2 NEQ "") PortNoList=PortNoList2;
 					<CFFILE action="write" file="#SaveDir#/#SHFN#" output="#sh#" addnewline="no" mode="777">
 					<!---<CFEXECUTE name="/usr/bin/fio" arguments="--output-format=json --bandwidth-log #OutDir#/fio_#i#_write.txt" outputFile="#OutDir#/fio_#i#_write_log.txt" timeout="3060" />--->
 					<CFSET StartTick=GetTickCount()>
-					<CFEXECUTE name="#SaveDir#/#SHFN#" timeout="0"></CFEXECUTE>
+					<CFEXECUTE name="/bin/bash" arguments="#SaveDir#/#SHFN#" timeout="0"></CFEXECUTE>
 					<!--- Wait for log files to be populated --->
 					<CFSET OK=0>
 					<CFLOOP condition="NOT OK">
@@ -639,7 +639,7 @@ if (PortNoList1 EQ "" AND PortNoList2 NEQ "") PortNoList=PortNoList2;
 					--->
 					<CFSET SHFN="fio_" & GetTickCount() & ".sh">
 					<CFFILE action="write" file="#SaveDir#/#SHFN#" output="#sh#" addnewline="no" mode="777">
-					<CFEXECUTE name="#SaveDir#/#SHFN#" timeout="0"></CFEXECUTE>
+					<CFEXECUTE name="/bin/bash" arguments="#SaveDir#/#SHFN#" timeout="0"></CFEXECUTE>
 					<!--- Wait for log files to be populated --->
 					<CFSET OK=0>
 					<CFLOOP condition="NOT OK">
@@ -850,7 +850,7 @@ if (PortNoList1 EQ "" AND PortNoList2 NEQ "") PortNoList=PortNoList2;
 								"sleep 1" & Chr(10) &
 								"chmod 666 #ResultsFN#" & Chr(10)>
 						<CFFILE action="write" file="#OutDir#/read_spot_#Spot2#.sh" mode="766" output="#cmd#" addnewline="NO">
-						<CFEXECUTE name="#OutDir#/read_spot_#Spot2#.sh" timeout="3060" />
+						<CFEXECUTE name="/bin/bash" arguments="#OutDir#/read_spot_#Spot2#.sh" timeout="3060" />
 						<CFSET Result=GetReadAvg(ResultsFN,Drive.Attrib.Configuration.RPM,2,MaxGap)>
 					<CFELSE>
 						<CFOUTPUT>CMD: dd if=/dev/#DriveID# of=/dev/null bs=#BS# skip=#ScanLoc# iflag=direct conv=noerror status=progress<br>
@@ -858,7 +858,7 @@ if (PortNoList1 EQ "" AND PortNoList2 NEQ "") PortNoList=PortNoList2;
 						<CFSET cmd="dd if=/dev/#DriveID# of=/dev/null bs=#BS# skip=#ScanLoc# iflag=direct conv=noerror status=progress 2> #ResultsFN#" & Chr(10) &
 								"chmod 666 #ResultsFN#" & Chr(10)>
 						<CFFILE action="write" file="#OutDir#/read_spot_#Spot2#.sh" mode="766" output="#cmd#" addnewline="NO">
-						<CFEXECUTE name="#OutDir#/read_spot_#Spot2#.sh" timeout="3060" />
+						<CFEXECUTE name="/bin/bash" arguments="#OutDir#/read_spot_#Spot2#.sh" timeout="3060" />
 						<CFFILE action="read" file="#ResultsFN#" variable="Data">
 						<CFSET Skip=ListLen(Data,Chr(13)) - URL.Seconds - 2>
 						<CFIF Skip LT 0>

@@ -11,7 +11,7 @@
 	<CFSET Out=Out & "sleep 5" & Chr(10)>
 	<CFFILE action="write" file="#SaveDir#/pid_cleanup.sh" mode="766" output="#Out#" addnewline="NO">
 	<CFTRY>
-		<CFEXECUTE name="#SaveDir#/pid_cleanup.sh" timeout="3060" />
+		<CFEXECUTE name="/bin/bash" arguments="#SaveDir#/pid_cleanup.sh" timeout="3060" />
 	<CFCATCH Type="Any">
 	</CFCATCH>
 	</CFTRY>

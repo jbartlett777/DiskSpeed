@@ -170,7 +170,7 @@
 					"sleep 1" & Chr(10) &
 					"chmod 666 #ResultsFN#" & Chr(10)>
 			<CFFILE action="write" file="#BWDir#/#DriveID#_benchmark.sh" mode="766" output="#cmd#" addnewline="NO">
-			<CFEXECUTE name="#BWDir#/#DriveID#_benchmark.sh" timeout="3060" />
+			<CFEXECUTE name="/bin/bash" arguments="#BWDir#/#DriveID#_benchmark.sh" timeout="3060" />
 			<CFSET Result=GetReadAvg(ResultsFN,Drive.Attrib.Configuration.RPM,2,MaxGap)>
 			<CFSET Avg=ListFirst(Result,"|")>
 			<CFSET Max=ListLast(Result,"|")>
@@ -242,7 +242,7 @@ var downloadTimer = setInterval(function(){
 </CFOUTPUT>
 <CFFLUSH>
 
-<CFEXECUTE name="#ExecFile#" timeout="3060" />
+<CFEXECUTE name="/bin/bash" arguments="#ExecFile#" timeout="3060" />
 
 <CFLOOP index="CurrDrive" list="#DriveList#">
 	<CFSET Key=Ref.DriveID[CurrDrive].Key>
