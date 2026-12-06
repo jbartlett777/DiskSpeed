@@ -95,6 +95,14 @@ td {font-family:Arial, Helvetica, sans-serif;}
 	<CFFLUSH>
 	<CFINCLUDE TEMPLATE="SubmitSMARTData.cfm">
 
+	<!--- No drive returned usable SMART data --->
+	<CFIF StructIsEmpty(SMARTData)>
+		<CFOUTPUT>
+		<script>
+		document.getElementById('smart').innerHTML='No drive returned SMART data that would be submitted.';
+		</script>
+		</CFOUTPUT>
+	<CFELSE>
 	<!--- Identify a spinner --->
 	<CFLOOP index="ID" list="#StructKeyList(SMARTData)#">
 		<CFSET UseID=ID>
@@ -114,6 +122,7 @@ td {font-family:Arial, Helvetica, sans-serif;}
 	<small>Drive ID: #UseID# (this is your #SMARTDataBlock[UseID]# drive)</small><br>
 	<pre>#formatJSON(JSON)#</pre>
 	</CFOUTPUT>
+	</CFIF>
 </CFIF>
 <CFOUTPUT>
 </body>
