@@ -150,7 +150,7 @@
 			<CFFILE action="write" file="/tmp/DiskSpeedTmp/spinup.sh" mode="766" output="#spinup#" addnewline="NO">
 		</cflock>
 		<CFTRY>
-			<CFEXECUTE name="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
+			<CFEXECUTE name="/bin/bash" arguments="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
 		<CFCATCH Type="Any">
 			<CFSET ErrorFlag=1>
 			<CFSET ErrorReason=ListAppend(ErrorReason,"Drive Spinup 1","|")>
@@ -161,7 +161,7 @@
 			<CFFILE action="write" file="/tmp/DiskSpeedTmp/spinup.sh" mode="766" output="#spinup2#" addnewline="NO">
 		</cflock>
 		<CFTRY>
-			<CFEXECUTE name="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
+			<CFEXECUTE name="/bin/bash" arguments="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
 		<CFCATCH Type="Any">
 			<CFSET ErrorFlag=1>
 			<CFSET ErrorReason=ListAppend(ErrorReason,"Drive Spinup 2","|")>
@@ -175,7 +175,7 @@
 		<CFFILE action="write" file="/tmp/DiskSpeedTmp/spinup.sh" mode="766" output="#spinup##spinup2#" addnewline="NO">
 	</cflock>
 	<CFTRY>
-		<CFEXECUTE name="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
+		<CFEXECUTE name="/bin/bash" arguments="/tmp/DiskSpeedTmp/spinup.sh" timeout="0" />
 	<CFCATCH Type="Any">
 		<CFSET ErrorFlag=1>
 		<CFSET ErrorReason=ListAppend(ErrorReason,"Drive Spinup 3","|")>
