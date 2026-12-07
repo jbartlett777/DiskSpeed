@@ -14,7 +14,11 @@
 	<CFSET Key=ListFirst(CurrItem,"|")>
 	<CFSET PortNo=ListLast(CurrItem,"|")>
 	<CFSET Drive=HW[Key].Ports[PortNo]>
-	<CFSET FetchDrives=ListAppend(FetchDrives,"#Drive.DriveID#~#Drive.Attrib.Vendor#~#Drive.Attrib.Model#")>
+	<!--- "~" and "," are the field and list delimiters of FetchDrives: an identity holding one (a USB bridge can return
+	      random bytes as the model) splits the record and the server answers 500 for the whole list --->
+	<CFSET SafeVendor=REReplace(Drive.Attrib.Vendor,"[~,]","","ALL")>
+	<CFSET SafeModel=REReplace(Drive.Attrib.Model,"[~,]","","ALL")>
+	<CFSET FetchDrives=ListAppend(FetchDrives,"#Drive.DriveID#~#SafeVendor#~#SafeModel#")>
 </CFLOOP>
 <CFSET FetchDrives=Replace(FetchDrives,"~~","~Unknown~","ALL")>
 <!--- <CFSET h=LCase(Hash(SendVendor & "|" & SendModel & "|1"))> --->
