@@ -57,6 +57,8 @@
 <script type="text/javascript" src="#Highcharts#/highcharts-more.js"></script>
 <script type="text/javascript" src="/includes/highcharts_no-data-to-display.js"></script>
 <script type="text/javascript" src="/includes/highcharts-regression.js"></script>
+<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+<script type="text/javascript" src="/includes/theme.js"></script>
 <style type="text/css">
 body {font-family:Arial, Helvetica, sans-serif;}
 td {font-family:Arial, Helvetica, sans-serif;}

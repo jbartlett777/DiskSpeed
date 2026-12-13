@@ -1,0 +1,56 @@
+/* Dark colour theme. includes/theme.js sets data-theme="dark" on <html> when the browser/OS prefers
+   dark (prefers-color-scheme) or Dark is picked in the header switch. Every colour rule below is limited
+   to that attribute, so the light pages render as before; only the switch rules at the end apply in
+   both themes. Colours follow the dark pages of the Hard Drive Database (hddb/Templates/index.css,
+   hddb/Drives/DispModelInfoGraph.cfm). */
+html[data-theme="dark"] {
+	color-scheme: dark;
+	--ds-background: #1a1919;
+	--ds-text: #e0e0e3;
+	--ds-red: #f45b5b;
+	--ds-link: #85dcff;
+	--ds-panel: #2a2a2b;
+}
+html[data-theme="dark"] body {
+	background-color: var(--ds-background);
+	color: var(--ds-text);
+}
+html[data-theme="dark"] a:link,
+html[data-theme="dark"] a:visited {
+	color: var(--ds-link);
+}
+html[data-theme="dark"] .Black {
+	color: var(--ds-text);
+}
+html[data-theme="dark"] .Red {
+	color: var(--ds-red);
+}
+/* The bus tree lines are black GIFs on a transparent background */
+html[data-theme="dark"] .Nav2,
+html[data-theme="dark"] .Nav3 {
+	filter: invert(1);
+}
+html[data-theme="dark"] .dropzone {
+	background: var(--ds-panel) !important;
+}
+html[data-theme="dark"] .fancybox-slide--iframe .fancybox-content {
+	background: var(--ds-background);
+}
+/* DispDrive.cfm draws the average speed labels in gray: 4.4:1 on the dark background, below the 4.5:1 of WCAG AA */
+html[data-theme="dark"] .highcharts-plot-line-label {
+	fill: #a0a0a3 !important;
+}
+/* The Theme switch on the version line, in both themes; height 0 keeps that line as high as before */
+.ThemeSwitch {
+	cursor: default;
+	display: inline-block;
+	font-size: 12px;
+	height: 0;
+	vertical-align: top;
+}
+.ThemeSwitch select {
+	font-size: 12px;
+	height: 16px;
+	padding: 0;
+	vertical-align: top;
+}
