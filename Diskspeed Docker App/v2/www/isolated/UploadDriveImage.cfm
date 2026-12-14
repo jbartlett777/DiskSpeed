@@ -8,6 +8,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+<script type="text/javascript" src="/includes/theme.js"></script>
 <style type="text/css">
 html {height:100%;}
 body {font-family:Arial, Helvetica, sans-serif;height:100%;margin: 0 auto;}
