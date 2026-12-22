@@ -73,7 +73,7 @@
 				</CFTRY>
 				<CFIF SMARTJson NEQ "">
 					<CFSET SMART=DeserializeJSON(SMARTJson)>
-					<CFIF SMART.smartctl.exit_status EQ 0> <!--- Valid SMART --->
+					<CFIF BitAnd(SMART.smartctl.exit_status,7) EQ 0> <!--- Valid SMART. Bits 0-2 mean smartctl could not read the drive, bits 3-7 report the drive health --->
 						<CFSET HashName=Drive.Attrib.Vendor>
 						<CFLOOP index="Block" list="model_name,serial_number,firmware_version">
 							<CFIF StructKeyExists(SMART,Block)>
