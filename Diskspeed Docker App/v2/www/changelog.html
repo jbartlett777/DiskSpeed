@@ -8,6 +8,19 @@ body {font-family:Arial, Helvetica, sans-serif;}
 </style>
 <span class="Size24 Underline">Change Log</span><br>
 <br>
+<b>Version 2.10.10.6 - added changes by @luuvasara</b> (2026-09-24)
+<ul>
+	<li>Update fetching the drive images to add a check for characters that would break the image fetch
+	<li>Add release dates to the changelog.html file
+	<li>SMART submission: keep drives whose smartctl exit status has only log bits set
+	<li>SMART preview: message instead of an error when no drive returned SMART data
+	<li>Hardware scan: don't stop at nvme list when the host has no NVMe drive (replaces edit in 2.10.10.5)
+	<li>Run generated scripts through /bin/bash
+</ul>
+<b>Version 2.10.10.5</b>
+<ul>
+	<li>Added catch to check for /usr/sbin/nvme not existing
+</ul>
 <b>Version 2.10.10.4</b> (2026-09-17)
 <ul>
 	<li>Fix submitting drive images
