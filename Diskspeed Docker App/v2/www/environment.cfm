@@ -1,4 +1,4 @@
-<CFSET AppVer="2.10.10.4">
+<CFSET AppVer="2.10.10.6">
 
 <CFPARAM name="URL.DontBackupJSON" default="N">
 <CFPARAM name="Config.var.RegTo" default="">
