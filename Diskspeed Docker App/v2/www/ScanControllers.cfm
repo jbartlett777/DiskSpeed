@@ -937,7 +937,15 @@ td {font-family:Arial, Helvetica, sans-serif;}
 <!--- Get drive information for NVME drives using nvmi-cli --->
 <CFFILE action="write" file="#PersistDir#/#exe()#_nvme_list_exec.txt" output="/usr/sbin/nvme list" addnewline="NO" mode="666">
 <CFIF URL.Debug NEQ "FOOBAR"><cfmodule template="cf_flushfs.cfm"></CFIF>
-<cfexecute name="/usr/sbin/nvme" arguments="list" timeout="300" variable="DiskInfo" />
+<!--- nvme-cli 2.x exits with "Failed to scan topology" when the host has no NVMe drives --->
+<CFSET DiskInfo="">
+<CFTRY>
+	<cfexecute name="/usr/sbin/nvme" arguments="list" timeout="300" variable="DiskInfo" />
+<CFCATCH Type="Any">
+	<CFSET DiskInfo="">
+	<CFFILE action="write" file="#PersistDir#/#exe()#_nvme_list_error.txt" output="#CFCATCH.Message# #CFCATCH.Detail#" addnewline="NO" mode="666">
+</CFCATCH>
+</CFTRY>
 <CFFILE action="write" file="#PersistDir#/#exe()#_nvme_list.txt" output="#DiskInfo#" addnewline="NO" mode="666">
 <CFIF Trim(StripCRLF(DiskInfo)) NEQ "">
 	<CFSET DiskInfo=FlatFileToQuery(DiskInfo)>
