@@ -158,6 +158,8 @@
 <script type="text/javascript" src="#Highcharts#/highcharts-more.js"></script>
 <script type="text/javascript" src="/includes/jquery.fancybox.min.js"></script>
 <link rel="stylesheet" type="text/css" href="/includes/jquery.fancybox.min.css">
+<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+<script type="text/javascript" src="/includes/theme.js"></script>
 <style type="text/css">
 body {font-family:Arial, Helvetica, sans-serif;}
 td {font-family:Arial, Helvetica, sans-serif;}
@@ -428,15 +430,15 @@ td {font-family:Arial, Helvetica, sans-serif;}
 						if (Drive_#CurrDrive#_FreeSpace < TestFileTotalSize)
 						{
 							document.getElementById('Check_#CurrDrive#').disabled=true;
-							document.getElementById('Check_#CurrDrive#_Label_1').style.color='##ff0000';
+							document.getElementById('Check_#CurrDrive#_Label_1').style.color='var(--ds-red, ##ff0000)';
 						<CFIF ListFindNoCase(SkipLabel2,CurrDrive) EQ 0>
-							document.getElementById('Check_#CurrDrive#_Label_2').style.color='##ff0000';
+							document.getElementById('Check_#CurrDrive#_Label_2').style.color='var(--ds-red, ##ff0000)';
 						</CFIF>
 						} else {
 							document.getElementById('Check_#CurrDrive#').disabled=false;
-							document.getElementById('Check_#CurrDrive#_Label_1').style.color='##000000';
+							document.getElementById('Check_#CurrDrive#_Label_1').style.color='var(--ds-text, ##000000)';
 							<CFIF ListFindNoCase(SkipLabel2,CurrDrive) EQ 0>
-								document.getElementById('Check_#CurrDrive#_Label_2').style.color='##000000';
+								document.getElementById('Check_#CurrDrive#_Label_2').style.color='var(--ds-text, ##000000)';
 							</CFIF>
 						}
 					}
@@ -447,7 +449,7 @@ td {font-family:Arial, Helvetica, sans-serif;}
 		function ToggleSSD()
 		{
 			disablestate=false;
-			labelcolor='##000000';
+			labelcolor='var(--ds-text, ##000000)';
 			if (document.getElementById('SkipSSD').checked == true)
 			{
 				disablestate=true;
@@ -631,13 +633,13 @@ td {font-family:Arial, Helvetica, sans-serif;}
 			<CFSET ColorIndex=0>
 		</CFIF>
 		<CFIF ListFind(SSDDrives,DriveID) EQ 0>
-			<CFSET CurrSeries1="{name: '#Series#', type: 'spline', color: Highcharts.getOptions().colors[#ColorIndex#], data: []}">
-			<CFSET CurrSeries2="{name: '#Series#', type: 'spline', color: Highcharts.getOptions().colors[#ColorIndex#], data: []}">
+			<CFSET CurrSeries1="{name: '#Series#', type: 'spline', color: Highcharts.getOptions().colors[#ColorIndex#], colorIndex: #ColorIndex#, data: []}">
+			<CFSET CurrSeries2="{name: '#Series#', type: 'spline', color: Highcharts.getOptions().colors[#ColorIndex#], colorIndex: #ColorIndex#, data: []}">
 			<CFSET SeriesList1=ListAppend(SeriesList1,Series,"|")>
 			<CFSET SeriesList2=ListAppend(SeriesList2,Series,"|")>
 		<CFELSE>
-			<CFSET CurrSeries1="{name: '#Series# (r)', type: 'boxplot', yAxis: 1, color: Highcharts.getOptions().colors[#ColorIndex#], data: []}," &
-							   "{name: '#Series# (w)', type: 'boxplot', yAxis: 1, color: Highcharts.getOptions().colors[#ColorIndex#], data: []}">
+			<CFSET CurrSeries1="{name: '#Series# (r)', type: 'boxplot', yAxis: 1, color: Highcharts.getOptions().colors[#ColorIndex#], colorIndex: #ColorIndex#, data: []}," &
+							   "{name: '#Series# (w)', type: 'boxplot', yAxis: 1, color: Highcharts.getOptions().colors[#ColorIndex#], colorIndex: #ColorIndex#, data: []}">
 			<CFSET CurrSeries2="">
 			<CFSET SeriesList1=ListAppend(SeriesList1,"#Series# (r)","|")>
 			<CFSET SeriesList1=ListAppend(SeriesList1,"#Series# (w)","|")>

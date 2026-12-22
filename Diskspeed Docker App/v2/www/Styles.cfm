@@ -13,6 +13,8 @@
 <script type="text/javascript" src="/includes/jquery.fancybox.min.js"></script>
 <script type="text/javascript" src="/includes/scrolltotop.js"></script>
 <link rel="stylesheet" type="text/css" href="/includes/jquery.fancybox.min.css">
+<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+<script type="text/javascript" src="/includes/theme.js"></script>
 
 <style type="text/css">
 body {font-family:Arial, Helvetica, sans-serif;}

@@ -35,6 +35,8 @@
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="stylesheet" href="/includes/cropper.min.css">
+<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+<script type="text/javascript" src="/includes/theme.js"></script>
 <style>
 html {height:100%;}
 body {font-family:Arial, Helvetica, sans-serif;height:100%;margin: 0 auto;}

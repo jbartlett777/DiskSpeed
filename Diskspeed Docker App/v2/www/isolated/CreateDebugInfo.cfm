@@ -8,6 +8,8 @@
 	<CFOUTPUT>
 	<!DOCTYPE html>
 	<html>
+	<link rel="stylesheet" type="text/css" href="/includes/theme.css">
+	<script type="text/javascript" src="/includes/theme.js"></script>
 	<body>
 	<style type="text/css">
 	body {font-family:Arial, Helvetica, sans-serif;}
