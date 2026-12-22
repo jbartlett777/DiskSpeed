@@ -142,7 +142,7 @@
 		<CFFILE action="write" file="/tmp/DiskSpeedTmp/ExportTree.sh" output="/usr/bin/tree /sys/devices/* > #ExportDir#/DiskSpeed/Instances/#InstanceDir#/Devices/tree.txt" mode="766">
 	</CFIF>
 	<CFTRY>
-		<cfexecute name="/tmp/DiskSpeedTmp/ExportTree.sh" timeout="60" />
+		<cfexecute name="/bin/bash" arguments="/tmp/DiskSpeedTmp/ExportTree.sh" timeout="60" />
 	<CFCATCH Type="Any">
 	</CFCATCH>
 	</CFTRY>
@@ -162,7 +162,7 @@
 		</CFIF>
 		<CFFILE action="write" file="/tmp/DiskSpeedTmp/files.txt" output="" mode="666" addnewline="NO">
 		<CFFILE action="write" file="/tmp/DiskSpeedTmp/ExportFiles.sh" output="#Out#" mode="766" addnewline="NO">
-		<cfexecute name="/tmp/DiskSpeedTmp/ExportFiles.sh" timeout="60" />
+		<cfexecute name="/bin/bash" arguments="/tmp/DiskSpeedTmp/ExportFiles.sh" timeout="60" />
 		<CFFILE action="read" file="/tmp/DiskSpeedTmp/files.txt" variable="files">
 		<CFLOOP index="CurrLine" list="#files#" delimiters="#Chr(10)#">
 			<CFIF FindNoCase("usb",CurrLine) EQ 0>

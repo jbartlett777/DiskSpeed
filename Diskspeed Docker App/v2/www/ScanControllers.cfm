@@ -685,7 +685,7 @@ td {font-family:Arial, Helvetica, sans-serif;}
 <CFFILE action="write" file="#PersistDir#/#exe()#_findports_exec.txt" output="/usr/bin/find /sys/devices/pci* -xtype f -name port*" mode="666">
 <CFIF URL.Debug NEQ "FOOBAR"><cfmodule template="cf_flushfs.cfm"></CFIF>
 <CFTRY>
-	<cfexecute name="/tmp/DiskSpeedTmp/tmp.sh" timeout="300" variable="Path" />
+	<cfexecute name="/bin/bash" arguments="/tmp/DiskSpeedTmp/tmp.sh" timeout="300" variable="Path" />
 	<CFFILE action="write" file="#PersistDir#/#exe()#_findports.txt" output="#Path#" mode="666">
 <CFCATCH Type="Any">
 	<CFFILE action="write" file="#PersistDir#/#exe()#_findports_error.txt" output="#CFCATCH.Message# #CFCATCH.Detail#" mode="666">
