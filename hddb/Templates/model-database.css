@@ -1,4 +1,4 @@
-.model-database-container1 {
+.model-database-container1.model-database-container1 {
   width: 100%;
   display: flex;
   max-height: 100vh;
@@ -12,7 +12,7 @@
   background-position: top left;
 }
  
-.model-database-thq-banner-elm {
+.model-database-thq-banner-elm.model-database-thq-banner-elm {
   width: 100%;
   height: 100vh;
   display: flex;
@@ -22,16 +22,16 @@
   flex-direction: column;
 }
  
-.model-database-navlink1 {
+.model-database-navlink1.model-database-navlink1 {
   display: contents;
 }
  
-.model-database-text {
+.model-database-text.model-database-text {
   font-size: 50px;
   text-decoration: none;
 }
  
-.model-database-thq-btn-group-elm {
+.model-database-thq-btn-group-elm.model-database-thq-btn-group-elm {
   display: flex;
   align-self: flex-start;
   align-items: center;
@@ -39,7 +39,7 @@
   padding-bottom: var(--dl-layout-space-unit);
 }
  
-.model-database-navlink2 {
+.model-database-navlink2.model-database-navlink2 {
   text-align: center;
   transition: 0.3s;
   margin-left: 0px;
@@ -51,11 +51,11 @@
   text-decoration: none;
 }
  
-.model-database-navlink2:hover {
+.model-database-navlink2.model-database-navlink2:hover {
   transform: scale(1.02);
 }
  
-.model-database-navlink3 {
+.model-database-navlink3.model-database-navlink3 {
   text-align: center;
   transition: 0.3s;
   margin-left: var(--dl-layout-space-unit);
@@ -66,11 +66,11 @@
   text-decoration: none;
 }
  
-.model-database-navlink3:hover {
+.model-database-navlink3.model-database-navlink3:hover {
   transform: scale(1.02);
 }
  
-.model-database-navlink4 {
+.model-database-navlink4.model-database-navlink4 {
   text-align: center;
   transition: 0.3s;
   margin-left: var(--dl-layout-space-unit);
@@ -81,11 +81,11 @@
   text-decoration: none;
 }
  
-.model-database-navlink4:hover {
+.model-database-navlink4.model-database-navlink4:hover {
   transform: scale(1.02);
 }
  
-.model-database-container2 {
+.model-database-container2.model-database-container2 {
   width: 100%;
   display: flex;
   position: relative;
@@ -93,7 +93,7 @@
   align-items: flex-start;
 }
  
-.model-database-container3 {
+.model-database-container3.model-database-container3 {
   flex: 0 0 auto;
   color: var(--dl-color-gray-white);
   width: 200px;
@@ -107,12 +107,12 @@
   justify-content: flex-start;
 }
  
-.model-database-link {
+.model-database-link.model-database-link {
   white-space: nowrap;
   text-decoration: none;
 }
  
-.model-database-container4 {
+.model-database-container4.model-database-container4 {
   flex: 0 0 auto;
   color: var(--dl-color-gray-white);
   flex-wrap: wrap;
@@ -127,30 +127,30 @@
   justify-content: flex-start;
 }
  
-.model-database-iframe {
+.model-database-iframe.model-database-iframe {
   width: 85vw;
   height: 80vh;
   margin-left: var(--dl-layout-space-unit);
 }
  
 @media(max-width: 767px) {
-  .model-database-text {
+  .model-database-text.model-database-text {
     font-size: 60px;
   }
 }
  
 @media(max-width: 479px) {
-  .model-database-text {
+  .model-database-text.model-database-text {
     font-size: 40px;
   }
-  .model-database-thq-btn-group-elm {
+  .model-database-thq-btn-group-elm.model-database-thq-btn-group-elm {
     width: auto;
     align-self: flex-start;
     align-items: flex-start;
     padding-right: 0px;
     flex-direction: row;
   }
-  .model-database-navlink2 {
+  .model-database-navlink2.model-database-navlink2 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);
@@ -161,7 +161,7 @@
     padding-right: var(--dl-layout-space-halfunit);
     padding-bottom: var(--dl-layout-space-halfunit);
   }
-  .model-database-navlink3 {
+  .model-database-navlink3.model-database-navlink3 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);
@@ -172,7 +172,7 @@
     padding-right: var(--dl-layout-space-halfunit);
     padding-bottom: var(--dl-layout-space-halfunit);
   }
-  .model-database-navlink4 {
+  .model-database-navlink4.model-database-navlink4 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);

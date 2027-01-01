@@ -19,16 +19,16 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="utf-8" />
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <style data-tag="reset-style-sheet">
-      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}pre {  white-space: normal;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}pre {  white-space: normal;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}/* A link wrapped around a flex or grid item draws no box of its own, so it has   nothing to paint a focus ring on. The ring goes on the element it wraps. */a[data-thq-link-wrapper]:focus-visible > * {  outline: 2px solid Highlight;  outline: 5px auto -webkit-focus-ring-color;  outline-offset: 2px;}/* A box the canvas draws as a block can be written as its own link on the page,   and a link is laid out in line with text unless a rule says otherwise. Zero   weight: any rule of the page's own still decides. */:where(a[data-thq-link-box]) {  display: block;}html { scroll-behavior: smooth  }
     </style>
     <style data-tag="default-style-sheet">
       html {
-        font-family: Inter;
+        font-family: Inter, Inter Fallback;
         font-size: 14px;
       }
 
@@ -47,10 +47,6 @@
     </style>
     <link
       rel="stylesheet"
-      href="https://unpkg.com/animate.css@4.1.1/animate.css?cb=20260921210904"
-    />
-    <link
-      rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
       data-tag="font"
     />
@@ -64,13 +60,21 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
       data-tag="font"
     />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css?cb=20260921210904"
-    />
+    <style data-tag="font-fallbacks">
+      @font-face {
+        font-family: Inter Fallback;
+        src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Roboto"), local("Roboto-Regular");
+        size-adjust: 106.96%;
+        ascent-override: 90.6%;
+        descent-override: 22.53%;
+        line-gap-override: 0%;
+      }
+    </style>
     <style>
       a:has(> [class*="-thq-product-card-elm"]) { display: contents; }
       [class*="-thq-product-item-wrapper-elm"] > a { display: contents; }
+      [data-thq="slider-button-prev"]:has(> *)::after, [data-thq="slider-button-next"]:has(> *)::after { display: none; }
+      [data-thq="slider-button-prev"]:has(> *), [data-thq="slider-button-next"]:has(> *) { width: auto; height: auto; margin-top: 0; }
     </style>
     <style>
       a:focus-visible,
@@ -113,6 +117,23 @@
       }
     </style>
 
+    <script>
+      (function () {
+        var documentUrl = String(document.URL).split('#')[0]
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (!event.error || String(event.filename || '').split('#')[0] !== documentUrl) {
+              return
+            }
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            console.warn('A custom code script on this page failed:', event.error)
+          },
+          true
+        )
+      })()
+    </script>
     <script>
       (function () {
         if (window.__tqSkipLink) { return; }
@@ -190,51 +211,61 @@
     </script>
   </head>
   <body>
-    <link rel="stylesheet" href="./style.css?cb=20260921210904" />
+    <link rel="stylesheet" href="./style.css?cb=20261230231209" />
     <div>
-      <link href="./back-blaze-data.css?cb=20260921210904" rel="stylesheet" />
+      <link href="./back-blaze-data.css?cb=20261230231209" rel="stylesheet" />
 
-      <div class="back-blaze-data-container10">
+      <div data-tq-el="1eto2t" class="back-blaze-data-container10">
         <div
+          data-tq-el="5s34sh"
           id="tq-main"
+          tabindex="-1"
           role="main"
           class="back-blaze-data-thq-banner-elm Tab_Selected"
         >
-          <a href="index.html">
+          <a href="index.html" data-tq-el="t3ndf9">
             <h1 class="back-blaze-data-text10 TextBorder">
               Hard Drive Database
             </h1>
           </a>
-          <div class="back-blaze-data-thq-btn-group-elm">
-            <a href="brand-images.html" class="back-blaze-data-navlink2 button">
+          <div data-tq-el="rl2j8j" class="back-blaze-data-thq-btn-group-elm">
+            <a
+              href="brand-images.html"
+              data-tq-el="1lqygl"
+              class="back-blaze-data-navlink2 button"
+            >
               Brand Images
             </a>
             <a
               href="model-database.html"
+              data-tq-el="1gdj9y"
               class="back-blaze-data-navlink3 button"
             >
               Model Database
             </a>
             <a
               href="back-blaze-data.html"
+              data-tq-el="alxx8w"
               class="back-blaze-data-navlink4 button"
             >
               BackBlaze Data
             </a>
           </div>
-          <div class="back-blaze-data-thq-tab-group-elm">
+          <div data-tq-el="yhu4wr" class="back-blaze-data-thq-tab-group-elm">
             <div class="back-blaze-data-container11">
               <table class="back-blaze-data-table1">
                 <thead>
                   <tr class="back-blaze-data-tr1">
                     <th
                       id="QuarterlyStatisticsTab"
+                      data-tq-el="1xfzbo"
                       class="back-blaze-data-th10 Tab_Unselected"
                     >
                       <span>Quarterly Statistics</span>
                     </th>
                     <th
                       id="FailureRatesTab"
+                      data-tq-el="x5ot82"
                       class="back-blaze-data-th11 Tab_Unselected"
                     >
                       <span>Failure Rates by Brand</span>
@@ -244,211 +275,140 @@
               </table>
             </div>
           </div>
-          <div id="QuarterlyStatisticsBody" class="back-blaze-data-container12">
+          <div
+            id="QuarterlyStatisticsBody"
+            data-tq-el="zs9np1"
+            class="back-blaze-data-container12"
+          >
             <div class="back-blaze-data-thq-disclaimer-elm">
-              <h1 class="back-blaze-data-text12">
-                Backblaze's Partial Statistics
-              </h1>
-              <span class="back-blaze-data-text13">
-                Backblaze's statistics does not include the every brand and
-              </span>
-              <span class="back-blaze-data-text14">
-                model that is in their smart data exports.
-              </span>
-              <span class="back-blaze-data-text15">
-                To see the omitted models, click [here].
+              <span class="back-blaze-data-text12">
+                Backblaze omits models other than HGST, Seagate, Toshiba, &amp;
+                WDC. Of these models, they still only include drives that meet
+                certain count &amp; usage criteria. The HDDB displays all brands
+                and models.
               </span>
             </div>
             <div class="back-blaze-data-container13">
-              <div class="back-blaze-data-thq-bb-stats-container-elm1">
-                <div class="back-blaze-data-container14">
-                  <span class="back-blaze-data-text16">
-                    Drive Stats 2026 Q1 Snapshot
-                  </span>
-                  <span class="back-blaze-data-text17">Drive count</span>
-                  <span class="back-blaze-data-text18">1,234</span>
-                  <span class="back-blaze-data-text19">Drive failures</span>
-                  <span class="back-blaze-data-text20">4,567</span>
-                  <span class="back-blaze-data-text21">Drive days</span>
-                  <span class="back-blaze-data-text22">8,901</span>
-                </div>
-                <div class="back-blaze-data-thq-bb-stats-container-elm2">
-                  <div class="back-blaze-data-container15">
-                    <pie id="BBPopPie" class="back-blaze-data-pie1"></pie>
-                  </div>
-                </div>
-              </div>
               <div class="back-blaze-data-thq-bb-full-stats-container-elm">
-                <div class="back-blaze-data-container16">
+                <div class="back-blaze-data-container14">
                   <span class="back-blaze-data-thq-text-elm2">
                     Full 2026 Q1 Drive Stats
                   </span>
-                  <span class="back-blaze-data-text23">Drive count</span>
-                  <span class="back-blaze-data-text24">2,345</span>
-                  <span class="back-blaze-data-text25">Drive failures</span>
-                  <span class="back-blaze-data-text26">6,789</span>
-                  <span class="back-blaze-data-text27">Drive days</span>
-                  <span class="back-blaze-data-text28">0,123</span>
+                  <span class="back-blaze-data-text13">Drive count</span>
+                  <span class="back-blaze-data-text14">2,345</span>
+                  <span class="back-blaze-data-text15">Drive failures</span>
+                  <span class="back-blaze-data-text16">6,789</span>
+                  <span class="back-blaze-data-text17">Drive days</span>
+                  <span class="back-blaze-data-text18">0,123</span>
                 </div>
-                <div class="back-blaze-data-thq-bb-stats-container-elm3">
-                  <div class="back-blaze-data-container17">
-                    <pie id="PopPie" class="back-blaze-data-pie2"></pie>
+                <div class="back-blaze-data-thq-bb-stats-container-elm">
+                  <div class="back-blaze-data-container15">
+                    <span>[PieChart]</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div id="FailureRatesBody" class="back-blaze-data-thq-container-elm1">
-            <div class="back-blaze-data-container18">
+          <div
+            id="FailureRatesBody"
+            data-tq-el="mjikwh"
+            class="back-blaze-data-thq-container-elm1"
+          >
+            <div class="back-blaze-data-container16">
               <div class="back-blaze-data-thq-container-elm2">
-                <div id="BrandList" class="back-blaze-data-container19">
-                  <table class="back-blaze-data-table2">
-                    <tbody>
-                      <tr id="BrandList">
-                        <td class="back-blaze-data-td10"><span>HGST</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div
+                  id="brands"
+                  data-tq-el="li46qp"
+                  class="back-blaze-data-container17"
+                >
+                  <div class="back-blaze-data-container18">
+                    <span class="back-blaze-data-text20">BrandItem</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="back-blaze-data-container20">
-              <table class="back-blaze-data-table3">
+            <div class="back-blaze-data-container19">
+              <table
+                id="BrandStatsTable"
+                data-tq-el="vjb8ze"
+                class="back-blaze-data-table2"
+              >
                 <caption class="back-blaze-data-caption">
-                  <span class="back-blaze-data-text30">Table caption</span>
+                  <span class="back-blaze-data-text21">Table caption</span>
                 </caption>
                 <thead class="back-blaze-data-thead2">
                   <tr>
                     <th class="CellPadding back-blaze-data-th12">
-                      <span>Model</span>
+                      <span class="back-blaze-data-text22">Brand</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th13">
-                      <span>Capacity</span>
+                      <span class="back-blaze-data-text23">Model</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th14">
-                      <span>Total Drives</span>
+                      <span class="back-blaze-data-thq-text-elm3">
+                        Capacity
+                      </span>
                     </th>
                     <th class="CellPadding back-blaze-data-th15">
-                      <span>Failed</span>
+                      <span class="back-blaze-data-text24">Total Drives</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th16">
-                      <span>Fail Rate</span>
+                      <span class="back-blaze-data-text25">Failed</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th17">
-                      <span>Active Drives</span>
+                      <span class="back-blaze-data-text26">Fail Rate</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th18">
-                      <span>Active</span>
+                      <span class="back-blaze-data-text27">Active Drives</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th19">
-                      <span>Drive Days</span>
+                      <span class="back-blaze-data-text28">Active</span>
                     </th>
                     <th class="CellPadding back-blaze-data-th20">
-                      <span>Avg Drive Age</span>
+                      <span class="back-blaze-data-text29">Drive Days</span>
+                    </th>
+                    <th class="CellPadding back-blaze-data-th21">
+                      <span class="back-blaze-data-text30">
+                        Avg Drive Age (Mo)
+                      </span>
+                    </th>
+                    <th class="CellPadding back-blaze-data-th22">
+                      <span class="back-blaze-data-text31">Avg Run Days</span>
                     </th>
                   </tr>
                 </thead>
-                <tbody class="back-blaze-data-tbody2">
-                  <tr id="row_">
-                    <td class="CellPadding Left back-blaze-data-td11">
-                      <span class="ModelCell back-blaze-data-text39">
+                <tbody>
+                  <tr id="row_" data-tq-el="vmfnqg">
+                    <td class="Left">
+                      <span class="ModelCell back-blaze-data-text32">
+                        TableBrand
+                      </span>
+                    </td>
+                    <td class="Left">
+                      <span class="ModelCell back-blaze-data-text33">
                         CT250MX500SSD1
                       </span>
                     </td>
-                    <td class="CellPadding Right back-blaze-data-td12">
-                      <span class="back-blaze-data-text40 ModelCell">
-                        250GB
+                    <td data-order="010" class="Right">
+                      <span class="back-blaze-data-text34 ModelCell">
+                        250 GB
                       </span>
                     </td>
-                    <td class="CellPadding Right back-blaze-data-td13">
-                      <span class="ModelCell">8,765</span>
-                    </td>
-                    <td class="CellPadding Right back-blaze-data-td14">
-                      <span class="ModelCell">9,876</span>
-                    </td>
-                    <td class="CellPadding Right back-blaze-data-td15">
-                      <span class="ModelCell">1.8%</span>
-                    </td>
-                    <td class="CellPadding Right back-blaze-data-td16">
-                      <span class="ModelCell">4,321</span>
-                    </td>
-                    <td class="CellPadding TextCenter back-blaze-data-td17">
+                    <td class="Right"><span class="ModelCell">8,765</span></td>
+                    <td class="Right"><span class="ModelCell">9,876</span></td>
+                    <td class="Right"><span class="ModelCell">1.8%</span></td>
+                    <td class="Right"><span class="ModelCell">4,321</span></td>
+                    <td class="TextCenter back-blaze-data-td17">
                       <span class="ModelCell">Nov 2021 - Current</span>
                     </td>
-                    <td class="CellPadding Right back-blaze-data-td18">
+                    <td class="Right">
                       <span class="ModelCell">884,472</span>
                     </td>
-                    <td class="CellPadding Right back-blaze-data-td19">
-                      <span class="ModelCell">1,135</span>
-                    </td>
+                    <td class="Right"><span class="ModelCell">1,135</span></td>
+                    <td class="Right"><span class="ModelCell">9,998</span></td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-          <div id="BBModelInfo" class="back-blaze-data-container21">
-            <button
-              id="BBDisclaimerCloseButton"
-              aria-label="Close"
-              class="back-blaze-data-close-button"
-            >
-              ×
-            </button>
-            <div class="back-blaze-data-container22">
-              <div class="back-blaze-data-container23">
-                <span class="back-blaze-data-text48">
-                  Backblaze's 2026 Q1 statistics excludes specific models
-                </span>
-              </div>
-            </div>
-            <div class="back-blaze-data-container24">
-              <div class="back-blaze-data-container25">
-                <span class="back-blaze-data-text49">Drive Count</span>
-                <table class="back-blaze-data-table4">
-                  <tbody>
-                    <tr id="ModelA">
-                      <td class="back-blaze-data-td20">
-                        <span class="BBDisclaimer">HGST HUH721212ALN604</span>
-                      </td>
-                      <td class="back-blaze-data-td21">
-                        <span class="BBDisclaimer">9,780</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="back-blaze-data-container26">
-                <span class="back-blaze-data-text52">Drive Failures</span>
-                <table class="back-blaze-data-table5">
-                  <tbody>
-                    <tr id="ModelB">
-                      <td class="back-blaze-data-td22">
-                        <span class="BBDisclaimer">
-                          Seagate BarraCuda 120 SSD ZA250CM10003
-                        </span>
-                      </td>
-                      <td class="back-blaze-data-td23">
-                        <span class="BBDisclaimer">2,222</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="back-blaze-data-container27">
-                <span class="back-blaze-data-text55">Drive Days</span>
-                <table class="back-blaze-data-table6">
-                  <tbody>
-                    <tr id="ModelC">
-                      <td class="back-blaze-data-td24">
-                        <span class="BBDisclaimer">HGST HUH728080ALE600</span>
-                      </td>
-                      <td class="back-blaze-data-td25">
-                        <span class="BBDisclaimer">3,333</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
             </div>
           </div>
         </div>
@@ -525,7 +485,14 @@
           }
           if (el.getAttribute('data-pagination') === 'true') {
             var paginationEl = el.querySelector('.swiper-pagination');
-            if (paginationEl) cfg.pagination = { el: paginationEl, clickable: true, type: 'bullets' };
+            if (paginationEl) {
+              cfg.pagination = {
+                el: paginationEl,
+                clickable: true,
+                type: 'bullets',
+                renderBullet: bulletRendererFor(paginationEl),
+              };
+            }
           }
           if (el.getAttribute('data-navigation') === 'true') {
             var nextEl = el.querySelector('.swiper-button-next');
@@ -533,6 +500,32 @@
             if (nextEl && prevEl) cfg.navigation = { nextEl: nextEl, prevEl: prevEl };
           }
           return cfg;
+        }
+        // The bullet the editor designed is the template for every bullet Swiper
+        // renders — captured before any init pass replaces the container's
+        // children, and re-captured when React mounts a fresh container.
+        var BULLET_TEMPLATE_KEY = '__tqBulletTemplate';
+        function captureBulletTemplates() {
+          var containers = document.querySelectorAll('[data-thq="slider-pagination"]');
+          for (var i = 0; i < containers.length; i++) {
+            var container = containers[i];
+            if (container[BULLET_TEMPLATE_KEY]) continue;
+            var designed = container.querySelector('[data-thq="slider-pagination-bullet"]');
+            if (designed) container[BULLET_TEMPLATE_KEY] = designed.outerHTML;
+          }
+        }
+        function bulletRendererFor(paginationEl) {
+          var template = paginationEl[BULLET_TEMPLATE_KEY];
+          if (!template) return undefined;
+          return function (_index, className) {
+            var host = document.createElement('div');
+            host.innerHTML = template;
+            var bullet = host.firstElementChild;
+            if (!bullet) return '<span class="' + className + '"></span>';
+            bullet.classList.remove('swiper-pagination-bullet-active');
+            bullet.classList.add(className);
+            return bullet.outerHTML;
+          };
         }
         function captureFromInstance(instance) {
           if (!instance) return;
@@ -771,6 +764,7 @@
           }, 100);
         }
         function trigger() {
+          captureBulletTemplates();
           if (!ensureAll()) startPolling();
         }
         // Delay the first trigger until after the CDN bundle has finished
@@ -780,6 +774,7 @@
         function scheduleInitialTrigger() {
           setTimeout(trigger, 200);
         }
+        captureBulletTemplates();
         createCtorProbe();
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', scheduleInitialTrigger);

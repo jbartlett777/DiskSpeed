@@ -25,16 +25,16 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="utf-8" />
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <style data-tag="reset-style-sheet">
-      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}pre {  white-space: normal;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}pre {  white-space: normal;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}/* A link wrapped around a flex or grid item draws no box of its own, so it has   nothing to paint a focus ring on. The ring goes on the element it wraps. */a[data-thq-link-wrapper]:focus-visible > * {  outline: 2px solid Highlight;  outline: 5px auto -webkit-focus-ring-color;  outline-offset: 2px;}/* A box the canvas draws as a block can be written as its own link on the page,   and a link is laid out in line with text unless a rule says otherwise. Zero   weight: any rule of the page's own still decides. */:where(a[data-thq-link-box]) {  display: block;}html { scroll-behavior: smooth  }
     </style>
     <style data-tag="default-style-sheet">
       html {
-        font-family: Inter;
+        font-family: Inter, Inter Fallback;
         font-size: 14px;
       }
 
@@ -53,10 +53,6 @@
     </style>
     <link
       rel="stylesheet"
-      href="https://unpkg.com/animate.css@4.1.1/animate.css?cb=20260921210904"
-    />
-    <link
-      rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
       data-tag="font"
     />
@@ -70,13 +66,21 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
       data-tag="font"
     />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css?cb=20260921210904"
-    />
+    <style data-tag="font-fallbacks">
+      @font-face {
+        font-family: Inter Fallback;
+        src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Roboto"), local("Roboto-Regular");
+        size-adjust: 106.96%;
+        ascent-override: 90.6%;
+        descent-override: 22.53%;
+        line-gap-override: 0%;
+      }
+    </style>
     <style>
       a:has(> [class*="-thq-product-card-elm"]) { display: contents; }
       [class*="-thq-product-item-wrapper-elm"] > a { display: contents; }
+      [data-thq="slider-button-prev"]:has(> *)::after, [data-thq="slider-button-next"]:has(> *)::after { display: none; }
+      [data-thq="slider-button-prev"]:has(> *), [data-thq="slider-button-next"]:has(> *) { width: auto; height: auto; margin-top: 0; }
     </style>
     <style>
       a:focus-visible,
@@ -119,6 +123,23 @@
       }
     </style>
 
+    <script>
+      (function () {
+        var documentUrl = String(document.URL).split('#')[0]
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (!event.error || String(event.filename || '').split('#')[0] !== documentUrl) {
+              return
+            }
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            console.warn('A custom code script on this page failed:', event.error)
+          },
+          true
+        )
+      })()
+    </script>
     <script>
       (function () {
         if (window.__tqSkipLink) { return; }
@@ -196,13 +217,19 @@
     </script>
   </head>
   <body>
-    <link rel="stylesheet" href="./style.css?cb=20260921210904" />
+    <link rel="stylesheet" href="./style.css?cb=20261230231209" />
     <div>
-      <link href="./model-database-2.css?cb=20260921210904" rel="stylesheet" />
+      <link href="./model-database-2.css?cb=20261230231209" rel="stylesheet" />
 
-      <div class="model-database2-container1">
-        <div id="tq-main" role="main" class="model-database2-container2">
-          <div class="model-database2-container3">
+      <div data-tq-el="i0kl8f" class="model-database2-container1">
+        <div
+          data-tq-el="1kv74c"
+          id="tq-main"
+          tabindex="-1"
+          role="main"
+          class="model-database2-container2"
+        >
+          <div data-tq-el="s8bcu0" class="model-database2-container3">
             <span class="model-database2-text1">[Vendor]</span>
             <div class="model-database2-container4">
               <div class="model-database2-container5">
@@ -211,7 +238,7 @@
                 </span>
               </div>
               <div class="ModelContainerDiv">
-                <div id="VendorDiv" class="VendorDiv">
+                <div id="VendorDiv" data-tq-el="ab5146" class="VendorDiv">
                   <p class="ModelRevisionList">xxxx xxxx xxxx</p>
                 </div>
               </div>
@@ -300,7 +327,14 @@
           }
           if (el.getAttribute('data-pagination') === 'true') {
             var paginationEl = el.querySelector('.swiper-pagination');
-            if (paginationEl) cfg.pagination = { el: paginationEl, clickable: true, type: 'bullets' };
+            if (paginationEl) {
+              cfg.pagination = {
+                el: paginationEl,
+                clickable: true,
+                type: 'bullets',
+                renderBullet: bulletRendererFor(paginationEl),
+              };
+            }
           }
           if (el.getAttribute('data-navigation') === 'true') {
             var nextEl = el.querySelector('.swiper-button-next');
@@ -308,6 +342,32 @@
             if (nextEl && prevEl) cfg.navigation = { nextEl: nextEl, prevEl: prevEl };
           }
           return cfg;
+        }
+        // The bullet the editor designed is the template for every bullet Swiper
+        // renders — captured before any init pass replaces the container's
+        // children, and re-captured when React mounts a fresh container.
+        var BULLET_TEMPLATE_KEY = '__tqBulletTemplate';
+        function captureBulletTemplates() {
+          var containers = document.querySelectorAll('[data-thq="slider-pagination"]');
+          for (var i = 0; i < containers.length; i++) {
+            var container = containers[i];
+            if (container[BULLET_TEMPLATE_KEY]) continue;
+            var designed = container.querySelector('[data-thq="slider-pagination-bullet"]');
+            if (designed) container[BULLET_TEMPLATE_KEY] = designed.outerHTML;
+          }
+        }
+        function bulletRendererFor(paginationEl) {
+          var template = paginationEl[BULLET_TEMPLATE_KEY];
+          if (!template) return undefined;
+          return function (_index, className) {
+            var host = document.createElement('div');
+            host.innerHTML = template;
+            var bullet = host.firstElementChild;
+            if (!bullet) return '<span class="' + className + '"></span>';
+            bullet.classList.remove('swiper-pagination-bullet-active');
+            bullet.classList.add(className);
+            return bullet.outerHTML;
+          };
         }
         function captureFromInstance(instance) {
           if (!instance) return;
@@ -546,6 +606,7 @@
           }, 100);
         }
         function trigger() {
+          captureBulletTemplates();
           if (!ensureAll()) startPolling();
         }
         // Delay the first trigger until after the CDN bundle has finished
@@ -555,6 +616,7 @@
         function scheduleInitialTrigger() {
           setTimeout(trigger, 200);
         }
+        captureBulletTemplates();
         createCtorProbe();
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', scheduleInitialTrigger);
