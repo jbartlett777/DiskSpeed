@@ -1,4 +1,4 @@
-.brand-images-container1 {
+.brand-images-container1.brand-images-container1 {
   width: 100%;
   display: flex;
   background: url('https://strangejourney.net/hddb/images/hddb_banner.png');
@@ -11,7 +11,7 @@
   background-repeat: no-repeat;
 }
  
-.brand-images-thq-banner-elm {
+.brand-images-thq-banner-elm.brand-images-thq-banner-elm {
   width: 100%;
   height: 100vh;
   display: flex;
@@ -21,16 +21,16 @@
   flex-direction: column;
 }
  
-.brand-images-navlink1 {
+.brand-images-navlink1.brand-images-navlink1 {
   display: contents;
 }
  
-.brand-images-text {
+.brand-images-text.brand-images-text {
   font-size: 50px;
   text-decoration: none;
 }
  
-.brand-images-thq-btn-group-elm {
+.brand-images-thq-btn-group-elm.brand-images-thq-btn-group-elm {
   display: flex;
   align-self: flex-start;
   align-items: center;
@@ -38,7 +38,7 @@
   padding-bottom: var(--dl-layout-space-unit);
 }
  
-.brand-images-navlink2 {
+.brand-images-navlink2.brand-images-navlink2 {
   text-align: center;
   transition: 0.3s;
   margin-left: 0px;
@@ -50,11 +50,11 @@
   text-decoration: none;
 }
  
-.brand-images-navlink2:hover {
+.brand-images-navlink2.brand-images-navlink2:hover {
   transform: scale(1.02);
 }
  
-.brand-images-navlink3 {
+.brand-images-navlink3.brand-images-navlink3 {
   text-align: center;
   transition: 0.3s;
   margin-left: var(--dl-layout-space-unit);
@@ -65,11 +65,11 @@
   text-decoration: none;
 }
  
-.brand-images-navlink3:hover {
+.brand-images-navlink3.brand-images-navlink3:hover {
   transform: scale(1.02);
 }
  
-.brand-images-navlink4 {
+.brand-images-navlink4.brand-images-navlink4 {
   text-align: center;
   transition: 0.3s;
   margin-left: var(--dl-layout-space-unit);
@@ -80,18 +80,18 @@
   text-decoration: none;
 }
  
-.brand-images-navlink4:hover {
+.brand-images-navlink4.brand-images-navlink4:hover {
   transform: scale(1.02);
 }
  
-.brand-images-container2 {
+.brand-images-container2.brand-images-container2 {
   flex: 0 0 auto;
   width: 100%;
   display: flex;
   align-items: flex-start;
 }
  
-.brand-images-container3 {
+.brand-images-container3.brand-images-container3 {
   flex: 0 0 auto;
   color: var(--dl-color-gray-white);
   width: 200px;
@@ -105,12 +105,12 @@
   justify-content: flex-start;
 }
  
-.brand-images-link {
+.brand-images-link.brand-images-link {
   white-space: nowrap;
   text-decoration: none;
 }
  
-.brand-images-container4 {
+.brand-images-container4.brand-images-container4 {
   flex: 0 0 auto;
   color: var(--dl-color-gray-white);
   display: flex;
@@ -125,39 +125,39 @@
   justify-content: flex-start;
 }
  
-.brand-images-iframe {
+.brand-images-iframe.brand-images-iframe {
   width: 85vw;
   height: 80vh;
 }
  
 @media(max-width: 767px) {
-  .brand-images-thq-banner-elm {
+  .brand-images-thq-banner-elm.brand-images-thq-banner-elm {
     padding-left: var(--dl-layout-space-twounits);
     padding-right: var(--dl-layout-space-twounits);
   }
-  .brand-images-text {
+  .brand-images-text.brand-images-text {
     font-size: 60px;
   }
 }
  
 @media(max-width: 479px) {
-  .brand-images-thq-banner-elm {
+  .brand-images-thq-banner-elm.brand-images-thq-banner-elm {
     padding-top: var(--dl-layout-space-twounits);
     padding-left: var(--dl-layout-space-unit);
     padding-right: var(--dl-layout-space-unit);
     padding-bottom: var(--dl-layout-space-twounits);
   }
-  .brand-images-text {
+  .brand-images-text.brand-images-text {
     font-size: 40px;
   }
-  .brand-images-thq-btn-group-elm {
+  .brand-images-thq-btn-group-elm.brand-images-thq-btn-group-elm {
     width: auto;
     align-self: flex-start;
     align-items: flex-start;
     padding-right: 0px;
     flex-direction: row;
   }
-  .brand-images-navlink2 {
+  .brand-images-navlink2.brand-images-navlink2 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);
@@ -168,7 +168,7 @@
     padding-right: var(--dl-layout-space-halfunit);
     padding-bottom: var(--dl-layout-space-halfunit);
   }
-  .brand-images-navlink3 {
+  .brand-images-navlink3.brand-images-navlink3 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);
@@ -179,7 +179,7 @@
     padding-right: var(--dl-layout-space-halfunit);
     padding-bottom: var(--dl-layout-space-halfunit);
   }
-  .brand-images-navlink4 {
+  .brand-images-navlink4.brand-images-navlink4 {
     font-size: 14px;
     margin-top: var(--dl-layout-space-unit);
     margin-left: var(--dl-layout-space-unit);

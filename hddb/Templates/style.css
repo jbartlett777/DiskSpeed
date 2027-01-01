@@ -1,4 +1,10 @@
 :root {
+  --font-size-h1: 70px;
+  --font-size-h2: 35px;
+  --font-size-h3: 26px;
+  --font-size-h4: 20px;
+  --font-size-h5: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --font-size-h6: 1rem;
   --dl-color-gray-500: #595959;
   --dl-color-gray-700: #999999;
   --dl-color-gray-900: #D9D9D9;
@@ -64,7 +70,7 @@
  
 .TextBorder {
   color: #ffffff;
-  font-size: 70px;
+  font-size: var(--font-size-h1);
   align-self: flex-start;
   text-align: center;
   text-shadow: rgb(0, 0, 0) 3px 0px 0px, rgb(0, 0, 0) 2.83333px 0.983333px 0px, rgb(0, 0, 0) 2.35px 1.85px 0px, rgb(0, 0, 0) 1.61667px 2.51667px 0px, rgb(0, 0, 0) 0.7px 2.91667px 0px, rgb(0, 0, 0) -0.283333px 2.98333px 0px, rgb(0, 0, 0) -1.25px 2.73333px 0px, rgb(0, 0, 0) -2.06667px 2.16667px 0px, rgb(0, 0, 0) -2.66667px 1.36667px 0px, rgb(0, 0, 0) -2.96667px 0.416667px 0px, rgb(0, 0, 0) -2.95px -0.566667px 0px, rgb(0, 0, 0) -2.6px -1.5px 0px, rgb(0, 0, 0) -1.96667px -2.26667px 0px, rgb(0, 0, 0) -1.11667px -2.78333px 0px, rgb(0, 0, 0) -0.133333px -3px 0px, rgb(0, 0, 0) 0.85px -2.88333px 0px, rgb(0, 0, 0) 1.75px -2.43333px 0px, rgb(0, 0, 0) 2.45px -1.73333px 0px, rgb(0, 0, 0) 2.88333px -0.833333px 0px;
@@ -73,6 +79,7 @@
 .ModelCell {
   color: white;
   font-size: 12px;
+  white-space: nowrap;
   padding-left: var(--dl-layout-space-halfunit);
   padding-right: var(--dl-layout-space-halfunit);
 }
@@ -166,40 +173,9 @@
   flex-direction: column;
 }
  
-.back-blaze-data-close-button {
-  top: var(--dl-layout-space-halfunit);
-  color: #ffffff;
-  right: var(--dl-layout-space-halfunit);
-  width: 32px;
-  border: 1px solid #e4960a;
-  cursor: pointer;
-  height: 32px;
-  display: flex;
-  padding: 0;
-  position: absolute;
-  font-size: 0;
-  align-items: center;
-  line-height: 1;
-  border-radius: 4px;
-  justify-content: center;
-  background-color: rgba(0, 0, 0, 0.45);
-}
- 
-.back-blaze-data-close-button::before {
-  content: "×";
-  font-size: 24px;
-  line-height: 1;
-}
- 
-.BBDisclaimer {
-  color: rgb(255, 255, 255);
-  font-size: 12px;
-  white-space: nowrap;
-}
- 
 .Heading {
   font-size: 32px;
-  font-family: Inter;
+  font-family: Inter, Inter Fallback;
   font-weight: 700;
   line-height: 1.15;
   text-transform: none;
@@ -208,7 +184,7 @@
  
 .Content {
   font-size: 14px;
-  font-family: Inter;
+  font-family: Inter, Inter Fallback;
   font-weight: 400;
   line-height: 1.15;
   text-transform: none;

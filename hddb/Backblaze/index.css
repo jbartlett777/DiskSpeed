@@ -1,0 +1,142 @@
+.home-container1 {
+  width: 100%;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  flex-direction: column;
+  background-size: contain;
+  background-color: var(--dl-color-theme-neutral-dark);
+  background-image: url('https://strangejourney.net/hddb/images/hddb_banner.png');
+  background-repeat: no-repeat;
+}
+ 
+.home-container2 {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+}
+ 
+.home-container3 {
+  flex: 0 0 auto;
+  width: 150px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+ 
+.home-thq-container-elm {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  overflow-y: auto;
+  align-items: flex-start;
+  flex-direction: column;
+}
+ 
+.home-container4 {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+ 
+.home-text10 {
+  color: white;
+}
+ 
+.home-container5 {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background-color: rgba(58, 81, 206, 0.52);
+}
+ 
+.home-table {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+}
+ 
+.home-caption {
+  display: none;
+}
+ 
+.home-text13 {
+  color: white;
+}
+ 
+.home-thead {
+  background-color: rgba(135, 193, 231, 0.68);
+}
+ 
+.home-text23 {
+  text-align: right;
+}
+ 
+@media(max-width: 991px) {
+  .home-container3 {
+    width: 125px;
+  }
+  .home-th1 {
+    font-size: 10px;
+  }
+  .home-th2 {
+    font-size: 10px;
+  }
+  .home-th3 {
+    font-size: 10px;
+  }
+  .home-th4 {
+    font-size: 10px;
+  }
+  .home-th5 {
+    font-size: 10px;
+  }
+  .home-th6 {
+    font-size: 10px;
+  }
+  .home-th7 {
+    font-size: 10px;
+  }
+  .home-th8 {
+    font-size: 10px;
+  }
+  .home-th9 {
+    font-size: 10px;
+  }
+  .home-td1 {
+    font-size: 10px;
+  }
+  .home-text22 {
+    font-size: 10px;
+  }
+  .home-td2 {
+    font-size: 10px;
+  }
+  .home-td3 {
+    font-size: 10px;
+  }
+  .home-td4 {
+    font-size: 10px;
+  }
+  .home-td5 {
+    font-size: 10px;
+  }
+  .home-td6 {
+    font-size: 10px;
+  }
+  .home-td7 {
+    font-size: 10px;
+  }
+  .home-td8 {
+    font-size: 10px;
+  }
+  .home-td9 {
+    font-size: 10px;
+  }
+}

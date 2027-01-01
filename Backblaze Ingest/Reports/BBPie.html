@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart.js Pie Chart Example</title>
+  <!-- Include Chart.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      width: 340px;
+      margin: 323px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chart-container">
+    <!-- The canvas element where the chart will be rendered -->
+    <canvas id="BBPopPie"></canvas>
+  </div>
+
+  <script>
+    // 1. Define the data and labels
+    var chartData = {
+      labels: ['HGST', 'Seagate', 'Toshiba', 'WDC'],
+      datasets: [{
+        label: '',
+        data: [7.75, 33.02, 33.93, 25.3],
+        backgroundColor: [
+          '#FF6384', // Red
+          '#36A2EB', // Blue
+          '#FFCE56', // Yellow
+          '#4BC0C0', // Teal
+        ],
+        hoverOffset: 8 // Pops the slice out slightly on hover
+      }]
+    };
+
+    // 2. Configure the chart options
+    var chartConfig = {
+      type: 'pie', // Sets the chart type to pie
+      data: chartData,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'left', // Options: 'top', 'bottom', 'left', 'right'
+            labels: {
+              color: '#FFFFFF'
+            }
+          },
+          title: {
+            display: true,
+            text: 'Drive population by manufacturer',
+            color: '#FFFFFF'
+          }
+        }
+      }
+    };
+
+    // 3. Render the chart inside the canvas element
+    var ctx = document.getElementById('BBPopPie').getContext('2d');
+    new Chart(ctx, chartConfig);
+  </script>
+
+</body>
+</html>
